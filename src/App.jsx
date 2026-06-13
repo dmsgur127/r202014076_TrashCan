@@ -47,6 +47,18 @@ function App() {
     });
   }
 
+  function handleRestoreProject(id){
+    setProjectsState((prevState) => {
+      const restoreProject = prevState.trash.find((trash) => trash.id === id);
+      return {
+        ...prevState,
+        projects: prevState.projects.concat(restoreProject),
+        trash: prevState.trash.filter((trash) => trash.id !== id),
+        selectedProjectId: 'trashCan',
+      };
+    });
+  }
+
 /* ------------------------------- */
 
   const selectedProject = projectsState.projects.find(
@@ -70,6 +82,7 @@ function App() {
     content = (
       <TrashCan 
         trashs={projectsState.trash}
+        onRestoreProject={handleRestoreProject}
       />);
   }
 
