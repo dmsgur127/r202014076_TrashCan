@@ -3,6 +3,7 @@ import { useState } from 'react';
 import NoProjectSelected from './components/NoProjectSelected.jsx';
 import ProjectsSidebar from './components/ProjectsSidebar.jsx';
 import SelectedProject from './components/SelectedProject.jsx';
+import TrashCan from './components/TrashCan.jsx';
 
 function App() {
   const [projectsState, setProjectsState] = useState({
@@ -23,6 +24,15 @@ function App() {
     });
   }
 
+  function handelSelectTrashCan() {
+    setProjectsState((prevState) => {
+      return {
+        ...prevState,
+        selectedProjectId: 'trashCan', 
+      };
+    });
+  }
+
   const selectedProject = projectsState.projects.find(
     (project) => project.id === projectsState.selectedProjectId
   );
@@ -33,11 +43,15 @@ function App() {
     content = <NoProjectSelected />;
   }
 
+  if (projectsState.selectedProjectId === 'trashCan') {
+    content = <TrashCan />;
+  }
   return (
     <main>
       <ProjectsSidebar
         projects={projectsState.projects}
         onSelectProject={handleSelectProject}
+        onSelectTrashCan={handelSelectTrashCan}
       />
       {content}
     </main>
