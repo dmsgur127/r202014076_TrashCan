@@ -13,6 +13,7 @@ function App() {
       { id: 2, title: '과제하기', description: '리액트 공부하기' },
       { id: 3, title: '운동하기', description: '동네 조깅하기' }
     ],
+    trash: [],
   });
 
   function handleSelectProject(id) {
@@ -24,7 +25,7 @@ function App() {
     });
   }
 
-  function handelSelectTrashCan() {
+  function handleSelectTrashCan() {
     setProjectsState((prevState) => {
       return {
         ...prevState,
@@ -33,25 +34,51 @@ function App() {
     });
   }
 
+  function handleSendTrash() {
+    setProjectsState((prevState) => {
+      const sendProject = prevState.projects.find((project) => project.id === prevState.selectedProjectId);
+
+      return {
+        ...prevState,
+        projects: prevState.projects.filter((project) => project.id !== prevState.selectedProjectId),
+        trash: prevState.trash.concat(sendProject),
+        selectedProjectId: undefined, 
+      };
+    });
+  }
+
+/* ------------------------------- */
+
   const selectedProject = projectsState.projects.find(
     (project) => project.id === projectsState.selectedProjectId
   );
 
-  let content = (<SelectedProject project={selectedProject}/>);
+  let content = (
+    <SelectedProject 
+      project={selectedProject}
+      onSendTrash={handleSendTrash}
+    />
+  );
+
+/* ------------------------------- */
 
   if (projectsState.selectedProjectId === undefined) {
     content = <NoProjectSelected />;
   }
 
   if (projectsState.selectedProjectId === 'trashCan') {
-    content = <TrashCan />;
+    content = (
+      <TrashCan 
+        trashs={projectsState.trash}
+      />);
   }
+
   return (
     <main>
       <ProjectsSidebar
         projects={projectsState.projects}
         onSelectProject={handleSelectProject}
-        onSelectTrashCan={handelSelectTrashCan}
+        onSelectTrashCan={handleSelectTrashCan}
       />
       {content}
     </main>
