@@ -59,6 +59,16 @@ function App() {
     });
   }
 
+  function handleDeleteTrash(id){
+    setProjectsState((prevState) => {
+      return {
+        ...prevState,
+        trash: prevState.trash.filter((trash) => trash.id !== id),
+        selectedProjectId: 'trashCan', 
+      };
+    });
+  }
+
 /* ------------------------------- */
 
   const selectedProject = projectsState.projects.find(
@@ -83,6 +93,7 @@ function App() {
       <TrashCan 
         trashs={projectsState.trash}
         onRestoreProject={handleRestoreProject}
+        onDeleteTrash={handleDeleteTrash}
       />);
   }
 

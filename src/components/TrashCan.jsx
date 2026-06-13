@@ -1,4 +1,4 @@
-export default function TrashCan({trashs, onRestoreProject}) {
+export default function TrashCan({trashs, onRestoreProject, onDeleteTrash}) {
     return(
         <section>
             <div className="ml-[250px] p-10">
@@ -14,12 +14,20 @@ export default function TrashCan({trashs, onRestoreProject}) {
                         key={project.id}
                     >
                         {project.title}
-                        <button
-                            className="text-xl h-full bg-green-500"
-                            onClick={() => onRestoreProject(project.id)}
-                        >
-                            복구
-                        </button>
+                        <div className="flex items-center gap-2">
+                            <button
+                                className="text-xl h-full bg-green-500"
+                                onClick={() => onRestoreProject(project.id)}
+                            >
+                                복구
+                            </button>
+                            <button
+                                className="text-xl h-full bg-red-500"
+                                onClick={() => onDeleteTrash(project.id)}
+                            >
+                                완전 삭제
+                            </button>
+                        </div>
                     </div>
                 ))
             }
